@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSC Redhills - Computer Education Center</title>
+    <meta name="description" content="Professional computer education courses including DCA, AWS Cloud Solutions, and Tally Prime Training in Redhills, Chennai.">
+    
+    <!-- External Resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="images/file.svg" type="image/svg+xml">
+    <link rel="alternate icon" href="images/favicon.ico" type="image/x-icon">
+
+    <!-- CSS Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dawning+of+a+New+Day&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                        dawning: ['"Dawning of a New Day"', 'cursive']
+                    },
+                    colors: {
+                        primary: {
+                            light: '#fdba74',
+                            DEFAULT: '#f97316',
+                            dark: '#ea580c'
+                        },
+                        secondary: {
+                            light: '#fed7aa',
+                            DEFAULT: '#fdba74',
+                            dark: '#f97316'
+                        },
+                        darkness: '#1a1a1a'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <style>
+        .dawning-font { 
+            font-family: "Dawning of a New Day", cursive; 
+        }
+        
+        .text-gradient { 
+            background: linear-gradient(to right, #f97316, #ea580c); 
+            -webkit-background-clip: text; 
+            background-clip: text; 
+            color: transparent; 
+        }
+        
+        .card { 
+            border-radius: 12px; 
+            border: 1px solid #e5e7eb; 
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); 
+            transition: all 0.3s ease; 
+        }
+        
+        .card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 10px 15px -3px rgba(249, 115, 22, 0.2); 
+            border-color: #fdba74; 
+        }
+        
+        .btn-primary { 
+            background-color: #f97316; 
+            color: #ffffff; 
+            transition: all 0.3s ease; 
+            border-radius: 8px; 
+            padding: 12px 24px; 
+            font-weight: 600; 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 8px; 
+        }
+        
+        .btn-primary:hover { 
+            background-color: #ea580c; 
+            transform: translateY(-2px); 
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3); 
+        }
+        
+        .nav-link { 
+            position: relative; 
+            color: white; 
+            transition: color 0.3s ease; 
+        }
+        
+        .nav-link::after { 
+            content: ''; 
+            position: absolute; 
+            width: 0; 
+            height: 2px; 
+            bottom: -4px; 
+            left: 0; 
+            background-color: #f97316; 
+            transition: width 0.3s ease; 
+        }
+        
+        .nav-link:hover::after { 
+            width: 100%; 
+        }
+        
+        .nav-link:hover { 
+            color: #f97316; 
+        }
+        
+        #mobile-menu { 
+            transition: all 0.3s ease; 
+            display: none; 
+        }
+        
+        #mobile-menu.active { 
+            display: block; 
+        }
+        
+        .form-input { 
+            width: 100%; 
+            padding: 12px; 
+            border: 1px solid #374151; 
+            border-radius: 8px; 
+            background-color: #374151; 
+            color: white; 
+            transition: border-color 0.3s ease; 
+        }
+        
+        .form-input:focus { 
+            outline: none; 
+            border-color: #f97316; 
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1); 
+        }
+        
+        .form-label { 
+            display: block; 
+            font-size: 14px; 
+            font-weight: 500; 
+            color: white; 
+            margin-bottom: 6px; 
+        }
+        
+        .responsive-img { 
+            width: 100%; 
+            height: auto; 
+            max-width: 100%; 
+            object-fit: contain; 
+        }
+        
+        .fade-in { 
+            animation: fadeIn 0.6s ease-in; 
+        }
+        
+        @keyframes fadeIn { 
+            from { 
+                opacity: 0; 
+                transform: translateY(20px); 
+            } 
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            } 
+        }
+        
+        .float-animation { 
+            animation: float 3s ease-in-out infinite; 
+        }
+        
+        @keyframes float { 
+            0% { 
+                transform: translateY(0px); 
+            } 
+            50% { 
+                transform: translateY(-20px); 
+            } 
+            100% { 
+                transform: translateY(0px); 
+            } 
+        }
+        
+        /* Mobile Responsive Adjustments */
+        @media (max-width: 768px) { 
+            .hero-text { 
+                font-size: 2rem; 
+            } 
+            .service-card { 
+                padding: 1rem; 
+            } 
+        }
+    </style>
+</head>
+
+<body class="font-poppins text-gray-800 bg-white">
+    <!-- ========== NAVIGATION BAR ========== -->
+    <nav class="fixed top-0 w-full z-50 bg-darkness/95 backdrop-blur-md shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-4">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center">
+                    <img src="static/images/logo.png" alt="CSC Redhills Logo" class="h-12 transition-transform duration-300 hover:scale-105">
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#services" class="nav-link">Courses</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <button class="btn-primary">Get Started <i class="fas fa-arrow-right"></i></button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="lg:hidden text-white focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div id="mobile-menu" class="lg:hidden bg-darkness/95 border-t border-gray-700">
+                <div class="flex flex-col items-center py-4 space-y-4">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#services" class="nav-link">Courses</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <button class="btn-primary">Get Started <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section id="home" class="bg-darkness min-h-screen flex items-center pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left">
+                    <h1 class="hero-text text-4xl lg:text-6xl font-bold text-white mb-6 fade-in">
+                        If you want to <span class="text-primary">CRACK</span> the system,<br>
+                        First <span class="dawning-font text-primary">UNDERSTAND</span> the system
+                    </h1>
+                    <p class="text-lg text-gray-300 mb-4 fade-in italic">
+                        - PC Doc
+                    </p>
+                    <p class="text-xl text-gray-300 mb-8 fade-in">
+                        Master technology with comprehensive courses in programming, cloud computing, 
+                        and business software solutions.
+                    </p>
+                    <button class="btn-primary text-lg fade-in">Explore Courses <i class="fas fa-arrow-down"></i></button>
+                </div>
+                <div class="flex justify-center lg:justify-end">
+                    <img src="static/images/image.png" alt="Technology Education" class="responsive-img max-w-lg fade-in float-animation">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== COURSES SECTION ========== -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <p class="text-primary font-medium mb-2">@ CSC REDHILLS</p>
+                <h2 class="text-4xl font-bold mb-6">Our Premium Courses</h2>
+                <p class="text-xl text-gray-600">
+                    Comprehensive education programs designed to elevate your technical skills
+                </p>
+            </div>
+
+            <div class="space-y-20">
+                <!-- DCA Courses -->
+                <div id="dca-courses" class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="order-2 lg:order-1">
+                        <div class="card bg-white p-6">
+                            <img src="static/images/Online learning-bro.svg" alt="DCA Computer Courses" class="responsive-img rounded-lg">
+                        </div>
+                    </div>
+                    <div class="order-1 lg:order-2">
+                        <h3 class="text-3xl font-bold mb-6">Diploma in Computer Applications (DCA)</h3>
+                        <p class="text-lg text-gray-600 mb-6">
+                            Comprehensive computer education program covering essential programming languages and software applications. Build strong foundational skills for IT careers and business management.
+                        </p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center text-lg">
+                                <i class="fas fa-check-circle text-primary mr-3"></i>
+                                <span class="font-semibold">Python Programming</span>
+                            </li>
+                            <li class="flex items-center text-lg">
+                                <i class="fas fa-check-circle text-primary mr-3"></i>
+                                <span class="font-semibold">C & C++ Programming</span>
+                            </li>
+                            <li class="flex items-center text-lg">
+                                <i class="fas fa-check-circle text-primary mr-3"></i>
+                                <span class="font-semibold">Tally Prime Accounting</span>
+                            </li>
+                        </ul>
+                        
+                        <!-- Course Highlights -->
+                        <div class="mb-6 p-4 bg-orange-50 rounded-lg border border-orange-200">
+                            <h4 class="text-primary font-semibold mb-3">Course Highlights:</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+                                <div class="flex items-center">
+                                    <i class="fas fa-laptop-code text-primary mr-2"></i>
+                                    <span>Hands-on Programming</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-chart-line text-primary mr-2"></i>
+                                    <span>Practical Projects</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-certificate text-primary mr-2"></i>
+                                    <span>Industry Certificate</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-user-graduate text-primary mr-2"></i>
+                                    <span>Placement Assistance</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="btn-primary">View Course Details <i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- AWS Cloud Solutions -->
+                <div id="cloud-solutions" class="flex flex-col lg:flex-row items-center mb-12 sm:mb-16 gap-6 sm:gap-8">
+                    <div class="lg:w-1/2 lg:order-2 sm:block">
+                        <div class="service-item pt-3 bg-white">
+                            <div class="p-4">
+                                <img src="static/images/Application programming interface-cuate.svg" alt="AWS Cloud Solutions" class="responsive-img rounded-lg" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2 lg:order-1">
+                        <h2 class="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">AWS Cloud Solutions</h2>
+                        <p class="mb-4 sm:mb-6 text-justify text-sm sm:text-base text-gray-600">
+                            Comprehensive AWS cloud services and training programs designed to transform your business infrastructure and empower your team with cutting-edge cloud skills.
+                        </p>
+                        <ul class="mb-4 space-y-2 text-sm sm:text-base">
+                            <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-2"></i> <span class="font-medium">AWS Solutions Architect</span></li>
+                            <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-2"></i> <span class="font-medium">AWS DevOps Engineer</span></li>
+                            <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-2"></i> <span class="font-medium">AWS Cloud Practitioner</span></li>
+                        </ul>
+                        
+                        <!-- Cloud Services -->
+                        <div class="mb-6">
+                            <h4 class="text-primary font-semibold mb-3">Cloud Services Include:</h4>
+                            <div class="grid grid-cols-2 gap-3 text-sm">
+                                <div class="flex items-center">
+                                    <i class="fas fa-cloud text-primary mr-2"></i>
+                                    <span>EC2 & S3</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-database text-primary mr-2"></i>
+                                    <span>RDS & DynamoDB</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-network-wired text-primary mr-2"></i>
+                                    <span>VPC & Load Balancing</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-shield-alt text-primary mr-2"></i>
+                                    <span>IAM & Security</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <a href="#contact" class="btn-primary py-2 px-4 rounded-lg font-medium inline-flex items-center text-sm sm:text-base">
+                            Explore AWS Courses <i class="fas fa-chevron-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Tally Prime Training -->
+                <div id="tally-prime" class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="order-2 lg:order-1">
+                        <div class="card bg-white p-6">
+                            <img src="static/images/tally-prime.png" alt="Tally Prime Accounting Software" class="responsive-img rounded-lg">
+                        </div>
+                    </div>
+                    <div class="order-1 lg:order-2">
+                        <h3 class="text-3xl font-bold mb-6">Tally Prime Training</h3>
+                        <p class="text-lg text-gray-600 mb-6">
+                            Master accounting and business management with comprehensive Tally Prime courses designed for professionals, students, and business owners.
+                        </p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center text-lg">
+                                <i class="fas fa-check-circle text-primary mr-3"></i>
+                                <span class="font-semibold">Tally Prime Fundamentals</span>
+                            </li>
+                            <li class="flex items-center text-lg">
+                                <i class="fas fa-check-circle text-primary mr-3"></i>
+                                <span class="font-semibold">Advanced Tally & GST</span>
+                            </li>
+                            <li class="flex items-center text-lg">
+                                <i class="fas fa-check-circle text-primary mr-3"></i>
+                                <span class="font-semibold">Tally with Inventory Management</span>
+                            </li>
+                        </ul>
+                        
+                        <!-- Course Features -->
+                        <div class="mb-6 p-4 bg-orange-50 rounded-lg border border-orange-200">
+                            <h4 class="text-primary font-semibold mb-3">Course Features:</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+                                <div class="flex items-center">
+                                    <i class="fas fa-chart-bar text-primary mr-2"></i>
+                                    <span>GST & Tax Filing</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-file-invoice-dollar text-primary mr-2"></i>
+                                    <span>Accounting & Billing</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-boxes text-primary mr-2"></i>
+                                    <span>Inventory Management</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-graduation-cap text-primary mr-2"></i>
+                                    <span>Certificate Program</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="btn-primary">Enroll Now <i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT SECTION ========== -->
+    <section id="contact" class="bg-darkness py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="flex justify-center">
+                    <img src="static/images/Call center-cuate.svg" alt="Contact Us" class="responsive-img max-w-md float-animation">
+                </div>
+                <div>
+                    <h2 class="text-4xl font-bold text-white mb-6">Get in Touch</h2>
+                    <p class="text-xl text-gray-300 mb-8">
+                        We're here to assist you! Fill out the form below, and our 
+                        dedicated team will promptly address your concerns.
+                    </p>
+                    
+                    <!-- Contact Form -->
+                    <form class="space-y-6" method="POST" action="#" id="contact-form">
+                        <div id="form-messages" class="mb-4 space-y-2" style="display: none;"></div>
+                        
+                        <div>
+                            <label for="id_name" class="form-label">Name *</label>
+                            <input type="text" id="id_name" name="name" class="form-input" required>
+                        </div>
+                        <div>
+                            <label for="id_email" class="form-label">Email *</label>
+                            <input type="email" id="id_email" name="email" class="form-input" required>
+                        </div>
+                        <div>
+                            <label for="id_mobile" class="form-label">Mobile Number</label>
+                            <input type="tel" id="id_mobile" name="mobile" class="form-input" placeholder="+91 1234567890">
+                        </div>
+                        <div>
+                            <label for="id_company" class="form-label">Company Name</label>
+                            <input type="text" id="id_company" name="company" class="form-input">
+                        </div>
+                        <div>
+                            <label for="id_message" class="form-label">Message *</label>
+                            <textarea id="id_message" name="message" rows="5" class="form-input" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary text-lg w-full">
+                            Submit <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="bg-gray-900 text-gray-200 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Contact Information -->
+                <div>
+                    <h4 class="text-primary font-semibold text-xl mb-4">CSC Redhills</h4>
+                    <div class="text-gray-400 mb-6 space-y-3">
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-primary mt-1 mr-3"></i>
+                            <span class="text-sm">2ND FLR, 291, GNT Rd, opp. HP Petrol Bunk,<br>Red Hills, Chennai, Padianallur,<br>Tamil Nadu 600052</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-primary mr-3"></i>
+                            <a href="tel:07708648377" class="hover:text-primary transition-colors">077086 48377</a>
+                        </div>
+                    </div>
+                    <!-- Social Media Links -->
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/share/1EzWLZ1tH9/" target="_blank" class="text-gray-400 hover:text-primary transition-colors">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/company/machodev/" target="_blank" class="text-gray-400 hover:text-primary transition-colors">
+                            <i class="fab fa-linkedin-in text-xl"></i>
+                        </a>
+                        <a href="https://x.com/machodev_" target="_blank" class="text-gray-400 hover:text-primary transition-colors">
+                            <i class="fab fa-x-twitter text-xl"></i>
+                        </a>
+                        <a href="https://whatsapp.com/channel/0029Vb6TrQZ9xVJfANQtiL2q" target="_blank" class="text-gray-400 hover:text-primary transition-colors">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Business Hours -->
+                <div>
+                    <h5 class="text-primary font-semibold text-lg mb-4">Business Hours</h5>
+                    <div class="text-gray-400 text-sm space-y-1">
+                        <div class="flex justify-between">
+                            <span>Monday - Friday:</span>
+                            <span class="font-medium">8:00 AM - 9:00 PM</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Saturday:</span>
+                            <span class="font-medium">8:00 AM - 9:00 PM</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Sunday:</span>
+                            <span class="font-medium text-red-400">Closed</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Courses -->
+                <div>
+                    <h5 class="text-primary font-semibold text-lg mb-4">Courses</h5>
+                    <ul class="space-y-2">
+                        <li><a href="#dca-courses" class="text-gray-400 hover:text-primary transition-colors">DCA Program</a></li>
+                        <li><a href="#cloud-solutions" class="text-gray-400 hover:text-primary transition-colors">AWS Cloud Solutions</a></li>
+                        <li><a href="#tally-prime" class="text-gray-400 hover:text-primary transition-colors">Tally Prime Training</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h5 class="text-primary font-semibold text-lg mb-4">Quick Links</h5>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-primary transition-colors">Home</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-primary transition-colors">Courses</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-primary transition-colors">Contact</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Footer Bottom -->
+            <div class="border-t border-gray-800 mt-8 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 mb-4 md:mb-0">
+                        © 2025 MachoDev. All rights reserved.
+                    </p>
+                    <div class="flex items-center space-x-4">
+                        <a href="https://machodev.com/">
+                        <span class="text-gray-500 text-sm">Any website needed, Click here.</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+    <script>
+        // Wait for DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            });
+
+            // Close mobile menu when clicking on links
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileMenu.classList.remove('active');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    icon.classList.add('fa-bars');
+                    icon.classList.remove('fa-times');
+                });
+            });
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Initialize WOW.js for animations
+            if (typeof WOW !== 'undefined') {
+                new WOW({
+                    boxClass: 'wow',
+                    animateClass: 'animate__animated',
+                    offset: 100,
+                    mobile: true,
+                    live: true
+                }).init();
+            }
+
+            // Intersection Observer for fade-in animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe elements for fade-in effect
+            document.querySelectorAll('.card, .btn-primary, h2, h3').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Navbar shadow on scroll
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('nav');
+                if (window.scrollY > 100) {
+                    navbar.classList.add('shadow-lg');
+                } else {
+                    navbar.classList.remove('shadow-lg');
+                }
+            });
+
+            // Contact Form Handling
+            const contactForm = document.getElementById('contact-form');
+            const formMessages = document.getElementById('form-messages');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Simple form validation
+                const name = document.getElementById('id_name').value;
+                const email = document.getElementById('id_email').value;
+                const message = document.getElementById('id_message').value;
+                
+                if (!name || !email || !message) {
+                    showMessage('Please fill in all required fields.', 'error');
+                    return;
+                }
+                
+                // Simulate form submission
+                showMessage('Thank you for your message! We will get back to you soon.', 'success');
+                contactForm.reset();
+            });
+            
+            // Function to display form messages
+            function showMessage(text, type) {
+                formMessages.innerHTML = '';
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `p-3 rounded ${type === 'error' ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'}`;
+                messageDiv.textContent = text;
+                formMessages.appendChild(messageDiv);
+                formMessages.style.display = 'block';
+                
+                // Hide message after 5 seconds
+                setTimeout(() => {
+                    formMessages.style.display = 'none';
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>
